@@ -71,14 +71,14 @@ const sampleBooks = [
 
 export const populateSampleData = async () => {
   try {
-    // Check if books already exist to avoid duplicates
+  
     const snapshot = await getDocs(collection(db, 'books'));
     if (snapshot.size > 0) {
       console.log('Books already exist in database');
       return { success: true, message: 'Books already exist' };
     }
 
-    // Add sample books
+  
     for (const book of sampleBooks) {
       await addDoc(collection(db, 'books'), book);
       console.log(`Added book: ${book.title}`);
